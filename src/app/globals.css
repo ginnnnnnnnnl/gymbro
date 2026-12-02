@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* §6 Look and feel: design tokens */
+  --color-indigo: #1d1b3a;
+  /* panels and main buttons -> bg-indigo */
+  --color-mint: #7ee6c6;
+  /* progress fill -> text-mint, bg-mint */
+  --color-green: #1e7a61;
+  /* "Log set" button, readable with white text */
+  --color-lilac: #b9b5ff;
+  /* quiet text on indigo */
+  --color-page: #f5f5fa;
+  /* page background */
+  --color-ink: #1c1b2e;
+  /* main text */
+  --color-muted: #5d5b74;
+  /* secondary text, still easy to read */
+  --color-line: #e3e2ee;
+  /* thin dividers */
+  --font-display: var(--font-bricolage);
+  /* headings and big numbers -> font-display */
+  --font-body: var(--font-manrope);
+  /* normal text -> font-body */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*the soft light that slides across a skeleton*/
+@keyframe gb-shimmer {
+  from {
+    background-position: -200px 0;
+  }
+
+  to {
+    background-position: 200px 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*section 6 : loading state*/
+.gb-skeleton {
+  background: linear-gradient(90deg, #e6e5f2 0px, #f1f0f8 80px, #e6e5f2 160px);
+  background-size: 400px 100%;
+  animation: gb-shimmer 1.4s ease-in-out infinite;
+}
+
+/* phone set to "reduce motion"*/
+@media (prefers-reduced-motion: reduce) {
+  .gb-skeleton {
+    animation: none;
+    /*no shimmer*/
+  }
 }

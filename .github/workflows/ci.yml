@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ] #run on every push to main
+  pull_request: # and on every pull request to main
+
+permissions:
+  contents: read  #section 12.1 A01 -> CI may read the code, nothing more
+
+jobs:
+  check:
+    runs-on: ubuntu-latest # a fresh linux machine from github, free for public repos
+    timeout-minutes: 15 # stop a stuck run
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1  (Section 12.1 A03: pinned to an exact version)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 26 
+        cache: npm # reuse downloads, so runs faster
+      - run: npm ci # install exactly what package-lock.json says
+      - run: npm run lint # find common bugs 
+      - run: npm run typecheck # find type mistakes
+      - run: npm test # section 13 -> run all tests must pass
+      - run: npm audit --audit-level=high # section 12.1 A03 -> fail if a package has a serious security vulnerability
+      - run: npm run build # make sure the app actually builds
