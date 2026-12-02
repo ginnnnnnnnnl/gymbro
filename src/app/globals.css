@@ -25,7 +25,7 @@
 }
 
 /*the soft light that slides across a skeleton*/
-@keyframe gb-shimmer {
+@keyframes gb-shimmer {
   from {
     background-position: -200px 0;
   }
