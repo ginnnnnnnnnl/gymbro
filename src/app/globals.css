@@ -17,6 +17,8 @@
   --color-muted: #5d5b74;
   /* secondary text, still easy to read */
   --color-line: #e3e2ee;
+  /*dark amber for error text*/
+  --color-warn: #8a5300;
   /* thin dividers */
   --font-display: var(--font-bricolage);
   /* headings and big numbers -> font-display */
