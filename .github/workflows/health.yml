@@ -14,5 +14,4 @@ jobs:
     steps:
       - env:
           HEALTH_URL: ${{ vars.HEALTH_URL }}    #the address comes from repo setting, not the code
-        run: curl --fail --silent --show-error --max-time 20 '$HEALTH_URL'  #fail turn a 503 into red run
-        
+        run: curl --fail --silent --show-error --max-time 20 "$HEALTH_URL"  #fail turn a 503 into red run
